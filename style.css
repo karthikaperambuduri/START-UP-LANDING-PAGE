@@ -1,0 +1,238 @@
+:root {
+  --yellow: #ffb000;
+  --black: #000000;
+  --white: #ffffff;
+  --side: 3.6%;
+  --nav-height: 64px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background: var(--black);
+  color: var(--white);
+}
+
+input, button {
+  font: inherit;
+}
+
+/* 1. Sticky navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: var(--nav-height);
+  padding: 0 var(--side);
+  background: var(--yellow);
+}
+
+.navbar a {
+  color: var(--black);
+  text-decoration: none;
+}
+
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.logo span {
+  text-decoration: underline;
+}
+
+.navbar nav {
+  display: flex;
+  gap: 2.25rem;
+  font-size: 1.125rem;
+}
+
+/* 2. Intro */
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 3rem var(--side);
+}
+
+.intro-text {
+  flex: 0 1 57%;
+}
+
+.intro h1 {
+  font-size: 3rem;
+  margin-bottom: 1.25rem;
+}
+
+.intro p {
+  font-size: 1.125rem;
+  line-height: 1.35;
+  margin-bottom: 2.25rem;
+}
+
+.intro-image {
+  flex: 0 1 38%;
+  min-width: 0;
+  height: auto;
+}
+
+button {
+  min-width: 230px;
+  padding: 0.85rem 2.5rem;
+  border: none;
+  border-radius: 50px;
+  background: var(--yellow);
+  color: var(--black);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 3. Contact us */
+.contact {
+  padding: 3rem var(--side);
+}
+
+.contact h2 {
+  font-size: 3rem;
+  color: var(--yellow);
+  margin-bottom: 2.5rem;
+}
+
+.contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  width: 97%;
+}
+
+.row {
+  display: flex;
+  gap: 3.25rem;
+}
+
+.contact input {
+  width: 100%;
+  min-width: 0;
+  height: 60px;
+  padding: 0 2.5rem;
+  border: 1px solid var(--yellow);
+  border-radius: 50px;
+  background: transparent;
+  color: var(--yellow);
+}
+
+.contact input::placeholder {
+  color: var(--yellow);
+}
+
+.contact input:focus {
+  outline: none;
+}
+
+.contact button {
+  align-self: center;
+}
+
+/* 4. Table */
+.table-section {
+  padding: 2rem 4.3% 0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--yellow);
+}
+
+th, td {
+  border: 1px solid var(--yellow);
+  border-width: 0 1px;
+  text-align: left;
+}
+
+thead th {
+  font-weight: 400;
+  padding: 1.6rem;
+  border-width: 1px;
+}
+
+th:nth-child(1) { width: 9.5%; }
+th:nth-child(2) { width: 31%; }
+
+td {
+  padding: 0.75rem 2.4rem;
+}
+
+tbody tr:first-child td { padding-top: 2.25rem; }
+tbody tr:last-child td { padding-bottom: 2.25rem; }
+
+tfoot {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+tfoot td {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-color: var(--black);
+}
+
+/* Small screens */
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .navbar nav {
+    gap: 1rem;
+    font-size: 0.85rem;
+  }
+
+  .intro {
+    flex-direction: column;
+  }
+
+  .intro h1, .contact h2 {
+    font-size: 2rem;
+  }
+
+  .intro-image {
+    width: 100%;
+  }
+
+  .row {
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  .contact form {
+    width: 100%;
+  }
+
+  thead th, td {
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+    font-size: 0.8rem;
+  }
+}
